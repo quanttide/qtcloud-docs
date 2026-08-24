@@ -1,4 +1,4 @@
-// 量潮文档工程云入口（studio）
+// 量潮文档云入口（studio）
 //
 // 用户旅程：文档集列表 → 点开 = 阅读器 → 编辑模式 = 编辑器 → 保存生效。
 // 接线：Repository（默认本地标本 + 本地持久化）注入 Cubit（BlocProvider），
@@ -26,7 +26,7 @@ class DocsApp extends StatelessWidget {
     final DocumentRepository repo =
         repository ?? const LocalDocumentRepository();
     return MaterialApp(
-      title: '量潮文档工程云',
+      title: '量潮文档云',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),

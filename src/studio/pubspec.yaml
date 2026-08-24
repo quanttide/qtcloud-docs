@@ -1,5 +1,5 @@
 name: studio
-description: "量潮文档工程云客户端（文档管理器）"
+description: "量潮文档云客户端（文档管理器）"
 publish_to: 'none'
 
 version: 0.1.0

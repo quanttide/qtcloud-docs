@@ -1,6 +1,6 @@
-# 量潮文档工程云客户端（studio）
+# 量潮文档云客户端（studio）
 
-量潮文档工程云（qtcloud-docs）的桌面/Web 客户端，承载文档管理器（Document Manager）。
+量潮文档云（qtcloud-docs）的桌面/Web 客户端，承载文档管理器（Document Manager）。
 
 ## 定位
 
