@@ -8,13 +8,11 @@
 ```
 文档集列表（DocumentSetListScreen）
   ↓ 点击文档集
-章节目录（TOC——DocumentSetScreen）
-  ↓ 点击章节
-阅读器（ReaderView——默认模式）
-  ↓ 切换编辑
-编辑器（EditorView——编辑模式）
-  ↓ 保存
-持久化生效（Repository 写入 → 目录/阅读器同步）
+文档集页（DocumentSetScreen——单页分栏：章节目录 + 内容）
+  ├── 选择章节（TOC——桌面左栏 / 手机抽屉）
+  ├── 阅读器（ReaderView——默认模式）
+  ├── 切换编辑（EditorView——编辑模式）
+  └── 保存 → 持久化生效
 ```
 
 ## 模块结构
@@ -28,16 +26,14 @@ lib/
 │   └── document_repository.dart  # 文档仓储（DDD——接口 + 本地文件/API 实现）
 ├── states/
 │   ├── document_set_list_cubit.dart  # 文档集列表（加载/刷新）
-│   ├── document_set_cubit.dart       # 当前文档集（章节目录 + 章节导航）
-│   └── document_cubit.dart           # 当前章节（阅读/编辑模式 + 内容 + 保存）
+│   └── document_set_cubit.dart       # 当前文档集（章节目录 + 当前章节 + 阅读/编辑模式 + 保存）
 ├── views/
-│   ├── toc_view.dart             # 章节目录（文档集内章节导航）
+│   ├── toc_view.dart             # 章节目录（桌面左栏 / 手机抽屉）
 │   ├── reader_view.dart          # 阅读器（markdown 渲染——只读 + 上一章/下一章）
 │   └── editor_view.dart          # 编辑器（markdown 编辑——可写）
 └── screens/
     ├── document_set_list_screen.dart # 文档集列表页
-    ├── document_set_screen.dart      # 文档集页（章节目录 TOC）
-    └── document_screen.dart          # 章节页壳（阅读 ↔ 编辑切换）
+    └── document_set_screen.dart      # 文档集页（单页：TOC + 内容分栏）
 ```
 
 ## models
@@ -84,17 +80,14 @@ DocumentSetListCubit
 ├── load()                    # 加载文档集列表
 └── state: { docsets, loading, error }
 
-DocumentSetCubit（当前文档集）
+DocumentSetCubit（当前文档集——单页状态）
 ├── load(id)                  # 加载文档集（章节目录）
-└── state: { docset, chapters, loading, error }
-
-DocumentCubit（当前章节）
-├── load(docsetId, docId)     # 加载章节内容
+├── selectChapter(docId)      # 选择章节（TOC 点击 → 加载内容）
 ├── enterEdit()               # 阅读 → 编辑模式
 ├── exitEdit()                # 编辑 → 阅读（未保存修改丢弃/确认）
 ├── updateContent(text)       # 编辑中内容更新（草稿状态）
 ├── save()                    # 保存生效（Repository 持久化 → 回阅读模式）
-└── state: { document, mode(reading/editing), isSaving, error }
+└── state: { docset, chapters, currentChapter, mode(reading/editing), isSaving, error }
 ```
 
 - 模式状态：**reading（默认）/ editing**——阅读器与编辑器切换由 Cubit 驱动
@@ -104,9 +97,10 @@ DocumentCubit（当前章节）
 
 ```
 TocView（章节目录）
-├── 输入：DocumentSet（chapters）
-├── 章节列表（order + title + status）
-└── 点击 → 打开章节（DocumentScreen）
+├── 输入：DocumentSet（chapters）+ 当前章节
+├── 章节列表（order + title + status，当前高亮）
+├── 形态：桌面左栏固定 / 手机抽屉（点击展开）
+└── 点击 → selectChapter(docId)
 
 ReaderView（阅读器）
 ├── 输入：Document（content）
@@ -128,39 +122,35 @@ DocumentSetListScreen
 ├── 空状态 / 加载 / 错误
 └── 点击 → 跳转 DocumentSetScreen(id)
 
-DocumentSetScreen（章节目录）
-├── AppBar：文档集标题
-├── TocView（章节列表）
-└── 点击章节 → DocumentScreen(docsetId, docId)
-
-DocumentScreen（壳——阅读 ↔ 编辑）
-├── AppBar：标题 + 模式切换按钮（编辑/保存）
-├── mode == reading → ReaderView
-├── mode == editing → EditorView
-└── 依赖 DocumentCubit
+DocumentSetScreen（单页——TOC + 内容分栏）
+├── 桌面：左栏 TocView + 右栏内容（ReaderView/EditorView 按模式）
+├── 手机：TOC 折叠为抽屉 → 内容区
+├── AppBar：文档集标题 + 模式切换按钮（编辑/保存）
+└── 依赖 DocumentSetCubit
 ```
 
 ## 保存生效链路
 
 ```
-EditorView 输入 → DocumentCubit.updateContent（草稿）
-    → 用户点保存 → DocumentCubit.save()
+EditorView 输入 → DocumentSetCubit.updateContent（草稿）
+    → 用户点保存 → DocumentSetCubit.save()
     → DocumentRepository.saveDocument（持久化）
     → 成功：mode → reading + 内容生效
-    → 章节目录（DocumentSetCubit）下次加载看到新内容
+    → 章节目录（chapters）下次加载看到新状态
 ```
 
 ## 实施顺序
 
 1. models（DocumentSet + Document 对齐）
 2. repositories（document_repository——接口 + 本地实现）
-3. states（DocumentSetListCubit + DocumentSetCubit + DocumentCubit——模式切换核心）
+3. states（DocumentSetListCubit + DocumentSetCubit——模式切换核心）
 4. views（TocView + ReaderView markdown 渲染 + EditorView）
-5. screens（文档集列表 + 章节目录 + 章节壳）
+5. screens（文档集列表 + 文档集单页分栏）
 6. 测试（模型/仓储/Cubit/组件）+ 全绿
 
 ## 验收
 
 - [ ] 用户旅程完整：文档集 → 章节目录 → 阅读器 → 编辑 → 保存生效
+- [ ] 单页分栏：TOC + 内容（桌面分栏 / 手机抽屉）
 - [ ] 模式切换：阅读/编辑（Cubit 驱动，保存后回阅读）
 - [ ] analyze 零问题 + 全测试绿 + build web
