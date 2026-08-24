@@ -1,0 +1,11 @@
+# Terraform
+manifests/terraform/.terraform/
+manifests/terraform/*.tfstate
+manifests/terraform/*.tfstate.backup
+manifests/terraform/terraform.tfvars
+manifests/terraform/crash.log
+*.tfvars
+
+# Flutter/Dart（src/studio 自带 .gitignore，这里兜底）
+.dart_tool/
+build/
