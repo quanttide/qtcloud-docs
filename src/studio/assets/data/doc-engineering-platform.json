@@ -1,0 +1,9 @@
+{
+  "id": "doc-engineering-platform",
+  "name": "doc-engineering-platform",
+  "title": "文档工程平台定位",
+  "type": "意图",
+  "status": "可发布",
+  "path": "index.md",
+  "content": "# 文档工程平台定位\n\nqtcloud-docs 定位为文档工程平台，承接「文档源 → 读者」链路，三条能力：\n\n1. **格式转化**：把 docx、markdown、飞书等异构源归一化到标准中间格式（进）。\n2. **规范显性化**：把写作/发布规范整理成显性、可复用、可校验的规则（准）。\n3. **发布 MyST**：把合格内容构建成站点并部署到 OSS/CDN（出）。\n\n边界：qtcloud-docs 是后台工程层；qtdocs 是前台访问层。"
+}

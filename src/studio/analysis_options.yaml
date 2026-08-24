@@ -1,0 +1,3 @@
+# 此文件配置 Dart 静态分析器。
+
+include: package:flutter_lints/flutter.yaml

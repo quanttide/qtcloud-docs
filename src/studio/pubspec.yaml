@@ -1,0 +1,37 @@
+name: studio
+description: "量潮文档工程云客户端（文档管理器）"
+publish_to: 'none'
+
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # iOS 风格图标
+  cupertino_icons: ^1.0.8
+
+  # HTTP 客户端：对接 provider（文档服务端 API，预留）
+  http: ^1.2.0
+
+  # Markdown 渲染：文档内容为 Markdown 格式（种子标本）
+  flutter_markdown_plus: ^1.0.12
+
+  # 本地会话存储：JWT / 轻量缓存
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # 文档标本（前后端解耦：客户端内置数据，离线可用）
+  assets:
+    - assets/data/
