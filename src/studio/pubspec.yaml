@@ -22,6 +22,7 @@ dependencies:
 
   # 本地会话存储：JWT / 轻量缓存
   shared_preferences: ^2.5.5
+  flutter_bloc: ^9.1.1
 
 dev_dependencies:
   flutter_test:
@@ -33,5 +34,12 @@ flutter:
   uses-material-design: true
 
   # 文档标本（前后端解耦：客户端内置数据，离线可用）
+  # 注意：fluter test 资产打包不递归目录，标本须逐个显式列出（新增标本需在此登记）
   assets:
-    - assets/data/
+    - assets/data/docsets/platform-intention.json
+    - assets/data/docsets/feishu-pull.json
+    - assets/data/docsets/studio-handbook.json
+    - assets/data/documents/doc-engineering-platform.json
+    - assets/data/documents/feishu-pull.json
+    - assets/data/documents/studio-overview.json
+    - assets/data/documents/studio-guide.json

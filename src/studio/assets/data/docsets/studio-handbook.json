@@ -1,0 +1,10 @@
+{
+  "id": "studio-handbook",
+  "title": "studio 客户端手册",
+  "type": "手册",
+  "status": "骨架",
+  "chapters": [
+    { "id": "studio-overview", "title": "studio 概述", "status": "骨架", "order": 1 },
+    { "id": "studio-guide", "title": "运行与构建", "status": "骨架", "order": 2 }
+  ]
+}

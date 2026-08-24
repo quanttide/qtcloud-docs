@@ -1,0 +1,11 @@
+{
+  "id": "studio-overview",
+  "name": "studio-overview",
+  "title": "studio 概述",
+  "type": "手册",
+  "status": "骨架",
+  "path": "src/studio/README.md",
+  "docsetId": "studio-handbook",
+  "order": 1,
+  "content": "# studio 概述\n\n量潮文档工程云（qtcloud-docs）的桌面/Web 客户端，承载文档管理器。\n\n## 用户旅程\n\n1. 文档集列表 → 点开文档集；\n2. 阅读器（默认模式）读当前章节；\n3. 编辑模式改内容；\n4. 保存生效。"
+}

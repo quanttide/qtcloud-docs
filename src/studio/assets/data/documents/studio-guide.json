@@ -1,0 +1,11 @@
+{
+  "id": "studio-guide",
+  "name": "studio-guide",
+  "title": "运行与构建",
+  "type": "手册",
+  "status": "骨架",
+  "path": "src/studio/README.md",
+  "docsetId": "studio-handbook",
+  "order": 2,
+  "content": "# 运行与构建\n\n## 运行\n\n需要 Flutter SDK。\n\n```bash\ncd src/studio\nflutter pub get\nflutter run\n```\n\n## 验证\n\n```bash\nflutter analyze\nflutter test\nflutter build web\n```"
+}

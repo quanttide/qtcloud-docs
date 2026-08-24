@@ -1,0 +1,9 @@
+{
+  "id": "platform-intention",
+  "title": "文档工程平台",
+  "type": "意图",
+  "status": "可发布",
+  "chapters": [
+    { "id": "doc-engineering-platform", "title": "文档工程平台定位", "status": "可发布", "order": 1 }
+  ]
+}
