@@ -75,7 +75,7 @@ qtcloud-docs docs format [ROOT] [--kind KIND] [--rules PATH] [--top N] [--json] 
 }
 ```
 
-**字段怎么算**：`chars` 是 frontmatter 与代码块之外的非空行字数（含标题与表格行）；`headings` 只数 ATX 标题（`#` 到 `######`），`deepest` 为 0 表示没有标题；`tables` 只数连续两行以上 `|` 的块，`table_rows` 是这些表的总行数；`lists` 把只隔空行的松散列表算同一块；`bold` 不含表头加粗；`rules` 不含 frontmatter、代码块与 setext 下划线；`quotes` 按连续 `>` 行算段；`elements` = `headings + tables + lists + bold + rules + quotes + code_blocks`，这七类怎么算照《量潮科技文档格式章程》第四条。计数与审计共用同一处识别，状态与命中的数字不会对不上。
+**字段怎么算**：`chars` 是 frontmatter 与代码块之外的非空行字数（含标题与表格行）；`headings` 只数 ATX 标题（`#` 到 `######`），`deepest` 为 0 表示没有标题；`tables` 只数连续两行以上 `|` 的块，`table_rows` 是这些表的总行数；`lists` 把只隔空行的松散列表算同一块；`bold` 不含表头加粗；`rules` 不含 frontmatter、代码块与 setext 下划线；`quotes` 按连续 `>` 行算段；`elements` = `headings + tables + lists + bold + rules + quotes + code_blocks`，这七类怎么算照《量潮文档格式章程》第四条。计数与审计共用同一处识别，状态与命中的数字不会对不上。
 
 ## 四、契约字段
 
