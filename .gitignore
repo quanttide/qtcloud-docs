@@ -9,3 +9,6 @@ manifests/terraform/crash.log
 # Flutter/Dart（src/studio 自带 .gitignore，这里兜底）
 .dart_tool/
 build/
+
+# Rust（src/cli）
+target/

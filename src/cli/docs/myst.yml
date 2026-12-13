@@ -1,0 +1,21 @@
+# See docs at: https://mystmd.org
+version: 1
+project:
+  title: qtcloud-docs CLI 文档
+  description: docs 子命令的用户指南、开发指南与接口参考
+  toc:
+    - file: index.md
+    - title: 用户指南
+      children:
+        - file: user-guide/docs.md
+    - title: 开发指南
+      children:
+        - file: dev-guide/docs/index.md
+    - title: 接口参考
+      children:
+        - file: api-reference/docs.md
+site:
+  template: book-theme
+  options:
+    # URL 保留目录结构，否则 user-guide/docs.md 与 api-reference/docs.md 会撞名
+    folders: true
