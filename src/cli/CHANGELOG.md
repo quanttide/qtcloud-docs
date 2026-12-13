@@ -18,5 +18,5 @@
 
 ### 新增
 
-- CLI 初始化：`docs` 七层审计与 `docs format` 格式状态从创始人 CLI 迁入，随应用提供 `assets/skills/docs-format`
+- CLI 初始化：`docs` 七层审计与 `docs format` 格式状态从创始人 CLI 迁入，随应用提供 `assets/skills/qtcloud-docs-format`
 - 文档三套：用户指南、开发指南、接口参考
