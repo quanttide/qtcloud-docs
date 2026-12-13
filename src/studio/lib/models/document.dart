@@ -11,7 +11,7 @@
 //   path     文档在仓库/目录中的相对路径
 //   docsetId 归属文档集（书级），null/'' 表示未归集
 //   order    章节序号（文档集内顺序，1 起）
-// 与 docs/dev-guide/index.md（文档管理器）的状态机对齐。
+// 与文档管理器状态机对齐（骨架/待完善/可发布/已上线）。
 
 class Document {
   const Document({

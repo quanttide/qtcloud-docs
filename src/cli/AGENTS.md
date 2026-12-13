@@ -1,6 +1,6 @@
 # AGENTS（qtcloud-docs · src/cli）
 
-面向在 CLI 内工作的 agent 的指令。上级纪律见应用 [AGENTS.md](../../AGENTS.md)。
+面向在 CLI 内工作的 agent 的指令。上级纪律见应用 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 本 scope 是什么
 

@@ -4,15 +4,14 @@
 
 ## 定位
 
-studio 面向文档作者与维护者，是 qtcloud-docs 文档工程平台的前端承载，对应
-`docs/dev-guide/` 中的文档管理器与编辑器能力：
+studio 面向文档作者与维护者，是 qtcloud-docs 文档工程平台的前端承载，对应文档管理器与编辑器能力：
 
 - **文档管理器**：文档清单、状态跟踪（骨架→待完善→可发布→已上线）、元数据与入口聚合。
 - **编辑器**：面向作者的文档创作与维护（骨架，待逐步接入源格式转化与规范校验）。
 
 阅读能力（阅读器）在前台 `qtdocs`（`docs.quanttide.com`）与 studio 的文档详情页提供。
 
-> 平台定位与开发纪律见仓库根 `AGENTS.md`；能力设计与边界见 `docs/dev-guide/*.md`。
+> 平台定位与边界见仓库根 [README.md](../../README.md)；开发纪律见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 结构
 

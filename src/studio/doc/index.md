@@ -52,7 +52,7 @@ Document（单篇=章节级）
 └── order（章节序号）
 ```
 
-- 与 docs/dev-guide/index.md 状态机对齐
+- 与文档管理器状态机对齐（骨架/待完善/可发布/已上线）
 - JSON 序列化（toJson/fromJson）
 
 ## repositories（DDD）
