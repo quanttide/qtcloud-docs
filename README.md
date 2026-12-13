@@ -18,7 +18,7 @@ qtcloud-docs/
 ├── src/studio/        # 文档管理器（Flutter）
 ├── src/cli/           # 文档工程命令行（Rust）：docs 审计与 format 格式状态
 ├── assets/skills/     # 随命令与平台发布的 agent skill（qtcloud-docs-format）
-├── docs/user-guide/   # 用户指南
+├── docs/README.md     # 用户指南
 ├── manifests/         # OSS/CDN 基础设施
 └── .github/workflows/ # ci 与 studio 部署
 ```

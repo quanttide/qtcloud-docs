@@ -9,7 +9,7 @@
 | 项目定位 / 结构 / 边界 | [README.md](README.md) |
 | 提交 / 文档 / 落地 / 复用纪律 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | CLI 子域指令 | [src/cli/AGENTS.md](src/cli/AGENTS.md) |
-| 用户指南 | [docs/user-guide/](docs/user-guide/) |
+| 用户指南 | [docs/README.md](docs/README.md) |
 | 意图主稿 | 外部仓库 `quanttide-intention-of-document-engineering` 的 `index.md` |
 
 ## 操作命令
