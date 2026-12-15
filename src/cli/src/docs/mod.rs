@@ -6,6 +6,7 @@
 //! `docs format` 是另一路：先给格式状态（数格式元素），再跑同一套审计。
 
 mod bold;
+mod check;
 mod common;
 pub mod contract;
 pub mod density;
@@ -59,6 +60,12 @@ pub enum DocsCommand {
     /// 格式状态：数一篇（或一目录）用了多少格式元素，再跑同一套审计
     Format {
         /// 要数的目录或文件
+        #[arg(default_value = ".")]
+        root: PathBuf,
+    },
+    /// 技能索引与实际目录比对
+    Check {
+        /// 仓根目录（含 AGENTS.md 与 .agents/skills）
         #[arg(default_value = ".")]
         root: PathBuf,
     },
@@ -199,6 +206,7 @@ fn finding_json(finding: &Finding) -> String {
 pub fn run_docs(args: &DocsArgs) -> Result<i32, String> {
     match &args.command {
         Some(DocsCommand::Format { root }) => return run_format(args, root),
+        Some(DocsCommand::Check { root }) => return check::run_check(root),
         None => {}
     }
     if !args.root.exists() {

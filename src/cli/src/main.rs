@@ -5,8 +5,7 @@
 //! 2. 在 `CliCommand` 枚举里注册一个子命令分支
 //! 3. 把该功能的依赖加回 `Cargo.toml`
 
-mod core;
-mod docs;
+use qtcloud_docs_cli::{core, docs};
 
 use clap::{Parser, Subcommand};
 

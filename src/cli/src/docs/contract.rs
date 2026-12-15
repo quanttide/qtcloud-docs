@@ -1,7 +1,9 @@
 //! 契约：一次读进内存，判断层只认它。
 //!
-//! 与 `language` 的契约同构——一份契约 = 一类介质的验收标准。查找顺序也一样：
-//! `--rules` → 环境变量 → 从当前目录往上找 `src/docs/default-contract.toml` → 用户级目录。
+//! 与 qtcloud-write 的 `language` 契约同构——一份契约 = 一类介质的验收标准。查找顺序：
+//! `--rules` → 环境变量 `QTCLOUD_DOCS_DOCS_CONTRACT` → 从当前目录往上找
+//! `src/docs/default-contract.toml` → 用户级 `~/.config/qtcloud-docs/docs/`
+//! → 内嵌默认（升级自带）。
 
 use std::path::{Path, PathBuf};
 
@@ -9,11 +11,13 @@ use serde::Deserialize;
 
 pub const CONTRACT_FILE: &str = "default-contract.toml";
 pub const CONTRACT_ENV: &str = "QTCLOUD_DOCS_DOCS_CONTRACT";
-const CONTRACT_RELATIVE: [&str; 3] = [
+const CONTRACT_RELATIVE: [&str; 2] = [
     "src/docs/default-contract.toml",
     "src/cli/src/docs/default-contract.toml",
-    "src/cli/src/docs/default-contract.toml",
 ];
+
+/// 内嵌默认：三层都空时的兜底，与仓里那份同源（`include_str!` 同一个文件）。
+pub(crate) const EMBEDDED: &str = include_str!("default-contract.toml");
 
 #[derive(Debug, Clone, Deserialize, Default)]
 pub struct Contract {
@@ -160,20 +164,78 @@ pub struct Journal {
     pub title_must_be_date: bool,
 }
 
-/// 找契约：环境变量 → 当前目录往上找 → 用户级目录 → 都没有就报错。刻意不内置兜底。
-pub fn find_contract() -> Result<PathBuf, String> {
-    crate::core::contract::find(CONTRACT_ENV, &CONTRACT_RELATIVE, "docs", CONTRACT_FILE)
+/// 找默认契约：环境变量 → 当前目录往上 → 用户级目录；三层都空返回 `None`，
+/// 由 [`Contract::load`] 退回内嵌默认。
+///
+/// 环境变量指向不存在的文件是硬错，不吞——显式配了就要生效，配错了要喊。
+/// 用户级 `~/.config/qtcloud-docs/docs/` 是给想改阈值的人留的，缺省不落盘：
+/// 落盘副本不随升级刷新，就是双源漂移的来源。
+pub fn find_contract() -> Result<Option<PathBuf>, String> {
+    let start = std::env::current_dir().map_err(|error| format!("读不到当前目录：{error}"))?;
+    find_contract_from(
+        std::env::var(CONTRACT_ENV).ok(),
+        start,
+        std::env::var("HOME").ok(),
+    )
+}
+
+/// 纯函数形式的查找：入参显式传入，不碰进程级环境——把每个分支都钉住，
+/// 测试也不用抢 `env::set_var`（并行跑会互相踩）。
+pub(super) fn find_contract_from(
+    from_env: Option<String>,
+    start: PathBuf,
+    home: Option<String>,
+) -> Result<Option<PathBuf>, String> {
+    if let Some(value) = from_env.filter(|value| !value.is_empty()) {
+        let path = PathBuf::from(&value);
+        if path.is_file() {
+            return Ok(Some(path));
+        }
+        return Err(format!("{CONTRACT_ENV} 指向的契约不存在：{value}"));
+    }
+
+    let mut current = Some(start.as_path());
+    while let Some(dir) = current {
+        for relative in CONTRACT_RELATIVE {
+            let candidate = dir.join(relative);
+            if candidate.is_file() {
+                return Ok(Some(candidate));
+            }
+        }
+        current = dir.parent();
+    }
+
+    if let Some(home) = home.filter(|value| !value.is_empty()) {
+        let user_level = Path::new(&home)
+            .join(".config/qtcloud-docs")
+            .join("docs")
+            .join(CONTRACT_FILE);
+        if user_level.is_file() {
+            return Ok(Some(user_level));
+        }
+    }
+    Ok(None)
 }
 
 impl Contract {
+    /// 读契约：给了路径就用它（读不了就报错，不兜底）；否则按 [`find_contract`] 查找，
+    /// 三层都空退回内嵌默认——升级自带，不再靠手工同步落盘副本。
     pub fn load(path: Option<&Path>) -> Result<Self, String> {
-        let target = match path {
-            Some(given) => given.to_path_buf(),
-            None => find_contract()?,
+        let (text, source) = match path {
+            Some(given) => (
+                std::fs::read_to_string(given)
+                    .map_err(|error| format!("契约读不了 {}：{error}", given.display()))?,
+                given.display().to_string(),
+            ),
+            None => match find_contract()? {
+                Some(target) => (
+                    std::fs::read_to_string(&target)
+                        .map_err(|error| format!("契约读不了 {}：{error}", target.display()))?,
+                    target.display().to_string(),
+                ),
+                None => (EMBEDDED.to_string(), "内嵌默认".to_string()),
+            },
         };
-        let text = std::fs::read_to_string(&target)
-            .map_err(|error| format!("契约读不了 {}：{error}", target.display()))?;
-        toml::from_str(&text)
-            .map_err(|error| format!("契约 {} 格式不对：{error}", target.display()))
+        toml::from_str(&text).map_err(|error| format!("契约 {source} 格式不对：{error}"))
     }
 }
